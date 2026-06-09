@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Brasil Agro | Curiosidades e Interatividade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f9e3 0%, #e0f0da 100%);
+            color: #1e3a2f;
+            scroll-behavior: smooth;
+        }
+
+        /* Cabeçalho vibrante */
+        header {
+            background: #0f4c2e;
+            color: #f9f3d9;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .logo span:first-child {
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        nav a {
+            color: #fbf5cf;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #ffdf8c;
+            border-bottom: 2px solid #ffc857;
+        }
+
+        .toggle-theme {
+            background: #2a7f3e;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(105deg, #0f4c2ee0, #164a2ae0), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .btn-curiosity {
+            background: #f7b32b;
+            border: none;
+            padding: 10px 24px;
+            margin-top: 1.8rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* grid de curiosidades interativas */
+        .curiosidades-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 2.5rem 0;
+        }
+
+        .curio-card {
+            background: white;
+            border-radius: 2rem;
+            width: 280px;
+            padding: 1.4rem;
+            text-align: center;
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-bottom: 5px solid #83b56e;
+        }
+
+        .curio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 30px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .curio-emoji {
+            font-size: 3rem;
+        }
+
+        .curio-titulo {
+            font-size: 1.3rem;
+            margin: 0.6rem 0;
+            color: #2b5e2b;
+        }
+
+        .curio-resumo {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge-clique {
+            background: #e7f5e3;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Área interativa de fatos aleatórios */
+        .random-fact {
+            background: #fff8ea;
+            border-radius: 3rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dfd5b2;
+        }
+
+        .fact-display {
+            font-size: 1.25rem;
+            background: #fef3cf;
+            padding: 1rem;
+            border-radius: 3rem;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .btn-fato {
+            background: #548c2f;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* painel de ranking / interação de cliques */
+        .ranking-interativo {
+            background: #e6f2e1;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .ranking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .produtos-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .prod-btn {
+            background: #ffffffcc;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .prod-btn:hover {
+            background: #ffd966;
+            transform: scale(0.97);
+        }
+
+        .contador {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        /* Quiz de curiosidades */
+        .quiz-agro {
+            background: #fff5df;
+            border-radius: 2rem;
+            padding: 1.6rem;
+            margin-top: 2rem;
+        }
+
+        .question {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .quiz-opcoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .quiz-opcoes button {
+            background: #deedd9;
+            border: none;
+            padding: 6px 22px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            font-style: italic;
+            background: #ece3ce;
+            border-radius: 30px;
+            padding: 10px;
+        }
+
+        footer {
+            background: #0a2f1f;
+            color: #cfdfc7;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* modo escuro */
+        body.dark {
+            background: #192b1a;
+            color: #e3f0dd;
+        }
+        body.dark .curio-card {
+            background: #2b3e2a;
+            color: #f1f7ea;
+        }
+        body.dark .random-fact,
+        body.dark .ranking-interativo,
+        body.dark .quiz-agro {
+            background: #2a4028;
+            color: #fbf5dc;
+        }
+        body.dark .fact-display {
+            background: #4a6642;
+            color: #fff1cf;
+        }
+        body.dark .prod-btn {
+            background: #5a7a50;
+            color: white;
+        }
+        body.dark .quiz-opcoes button {
+            background: #587b4a;
+            color: white;
+        }
+        body.dark .quiz-feedback {
+            background: #435e3b;
+        }
+        body.dark .badge-clique {
+            background: #4c6b3e;
+            color: #eef5e6;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <span>🇧🇷</span> <span>AgroCurioso BR</span>
+    </div>
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Curiosidades</a>
+        <a href="#">Ranking</a>
+        <a href="#">Quiz</a>
+    </nav>
+    <button class="toggle-theme" id="darkModeToggle">🌙 Modo Noturno</button>
+</header>
+
+<section class="hero">
+    <h1>🌾 Agro Brasileiro: muito além do plantio</h1>
+    <p>O Brasil é um dos maiores celeiros do mundo! Descubra fatos impressionantes, interaja e teste seus conhecimentos.</p>
+    <button class="btn-curiosity" id="exploreBtn">📌 Explore Curiosidades</button>
+</section>
+
+<div class="container">
+    <!-- Grid de curiosidades clicáveis (cards interativos) -->
+    <h2 style="margin-top: 1rem;">✨ Curiosidades do Agro BR (clique em cada uma)</h2>
+    <div class="curiosidades-grid" id="curiosidadesGrid">
+        <div class="curio-card" data-fact="O Brasil é o maior produtor e exportador mundial de café há mais de 150 anos! ☕">
+            <div class="curio-emoji">☕</div>
+            <div class="curio-titulo">Café Nacional</div>
+            <div class="curio-resumo">Líder mundial isolado.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+        <div class="curio-card" data-fact="O Brasil produz cerca de 50% do suco de laranja do mundo! 🍊 A maior parte é exportada.">
+            <div class="curio-emoji">🍊</div>
+            <div class="curio-titulo">Suco de Laranja</div>
+            <div class="curio-resumo">Maior produtor global.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+        <div class="curio-card" data-fact="A soja brasileira representa mais de 35% do comércio mundial. Em 2023, a produção ultrapassou 150 milhões de toneladas! 🌱">
+            <div class="curio-emoji">🌱</div>
+            <div class="curio-titulo">Soja Gigante</div>
+            <div class="curio-resumo">Potência agrícola.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+        <div class="curio-card" data-fact="O Brasil tem o maior rebanho comercial de gado do mundo, com mais de 220 milhões de cabeças. 🐂 Boi verde!">
+            <div class="curio-emoji">🐂</div>
+            <div class="curio-titulo">Pecuária Forte</div>
+            <div class="curio-resumo">Boi número 1 do mundo.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+        <div class="curio-card" data-fact="A agricultura brasileira recuperou mais de 50 milhões de hectares de pastagens degradadas com integração lavoura-pecuária. 🌳♻️">
+            <div class="curio-emoji">🌳</div>
+            <div class="curio-titulo">Sustentabilidade</div>
+            <div class="curio-resumo">ILPF é sucesso.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+        <div class="curio-card" data-fact="O Brasil é o maior exportador de carne de frango do mundo! 🐔 Mais de 4,8 milhões de toneladas por ano.">
+            <div class="curio-emoji">🐔</div>
+            <div class="curio-titulo">Frango Líder</div>
+            <div class="curio-resumo">Campeão mundial.</div>
+            <div class="badge-clique">🔍 clique para saber +</div>
+        </div>
+    </div>
+
+    <!-- Gerador de fato aleatório interativo -->
+    <div class="random-fact">
+        <h3>🎲 Fato Agro Aleatório (clique e surpreenda-se)</h3>
+        <div class="fact-display" id="randomFactText">O Brasil usa apenas 8% do território para lavouras, mas alimenta 1/4 do planeta!</div>
+        <button class="btn-fato" id="newFactBtn">🌾 Nova Curiosidade</button>
+    </div>
+
+    <!-- Ranking de produtos / interação de likes - engajamento -->
+    <div class="ranking-interativo">
+        <div class="ranking-header">
+            <h3>🏆 Produtos do Agro - Mostre seu apoio!</h3>
+            <span style="font-size:0.8rem;">👉 Clique no seu favorito e veja a interação subir</span>
+        </div>
+        <div class="produtos-buttons" id="produtosRanking">
+            <button class="prod-btn" data-prod="soja">🌱 Soja <span class="contador" id="sojaCount">0</span></button>
+            <button class="prod-btn" data-prod="cafe">☕ Café <span class="contador" id="cafeCount">0</span></button>
+            <button class="prod-btn" data-prod="carne">🥩 Carne Bovina <span class="contador" id="carneCount">0</span></button>
+            <button class="prod-btn" data-prod="milho">🌽 Milho <span class="contador" id="milhoCount">0</span></button>
+            <button class="prod-btn" data-prod="laranja">🍊 Laranja <span class="contador" id="laranjaCount">0</span></button>
+        </div>
+        <p id="rankingMsg" style="margin-top: 12px; font-weight:500;"></p>
+    </div>
+
+    <!-- Quiz interativo de curiosidades do agro -->
+    <div class="quiz-agro">
+        <h2>📢 Quiz do Agro Brasileiro</h2>
+        <div class="question" id="quizQuestion">Qual estado brasileiro é o maior produtor de soja?</div>
+        <div class="quiz-opcoes" id="quizOptions">
+            <button data-opt="0">Rio Grande do Sul</button>
+            <button data-opt="1">Mato Grosso</button>
+            <button data-opt="2">Paraná</button>
+            <button data-opt="3">Goiás</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback">Clique em uma resposta para testar seu conhecimento!</div>
+        <button id="nextQuizBtn" style="margin-top: 10px; background: #548c2f; border: none; padding: 5px 18px; border-radius: 40px; color:white; cursor:pointer;">➡️ Próxima pergunta</button>
+    </div>
+</div>
+
+<footer>
+    <p>🌿 Brasil Agro: terra fértil, gente que faz acontecer. 🇧🇷 Dados interativos e curiosidades para celebrar o campo.</p>
+    <p style="margin-top: 6px;">© AgroCurioso BR - 2025 | Conhecimento e interatividade</p>
+</footer>
+
+<script>
+    // MODO ESCURO
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        if(document.body.classList.contains('dark')) {
+            darkToggle.innerHTML = '☀️ Modo Claro';
+        } else {
+            darkToggle.innerHTML = '🌙 Modo Noturno';
+        }
+    });
+
+    // 1. CARDS DE CURIOSIDADES (popup com fato detalhado)
+    const cards = document.querySelectorAll('.curio-card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const fact = card.getAttribute('data-fact');
+            if(fact) {
+                alert(`🔎 CURIOSIDADE AGRO:\n\n${fact}`);
+            } else {
+                alert('🌾 O agro brasileiro é inovador e sustentável! Clique em outras cards.');
+            }
+        });
+    });
+
+    // 2. Botão explorar rolagem suave para as curiosidades
+    const exploreBtn = document.getElementById('exploreBtn');
+    const gridSection = document.getElementById('curiosidadesGrid');
+    exploreBtn.addEventListener('click', () => {
+        gridSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // 3. GERADOR DE FATOS ALEATÓRIOS (lista enorme de curiosidades)
+    const factList = [
+        "O Brasil é o maior produtor mundial de cana-de-açúcar, responsável por cerca de 40% da produção global.",
+        "O agronegócio representa aproximadamente 25% do PIB brasileiro!",
+        "O país tem a maior área agriculturável do mundo, com mais de 350 milhões de hectares férteis.",
+        "A colheita mecanizada do café no Brasil foi pioneira na América Latina.",
+        "O boi brasileiro é criado em pastagens tropicais, com bem-estar e rastreabilidade digital.",
+        "O Cerrado é conhecido como o 'berço das águas' e também grande produtor de grãos.",
+        "O algodão brasileiro é um dos mais sustentáveis do mundo, com certificação 100% social.",
+        "O Agro brasileiro reduziu drasticamente o desmatamento na última década com técnicas como plantio direto.",
+        "O Brasil é o maior exportador mundial de açúcar, suco de laranja e café solúvel.",
+        "A Embrapa é referência global em pesquisa agropecuária tropical, com inovações que revolucionaram a produção."
+    ];
+    
+    const randomFactDiv = document.getElementById('randomFactText');
+    const newFactBtn = document.getElementById('newFactBtn');
+    
+    function mostrarFatoAleatorio() {
+        const randomIndex = Math.floor(Math.random() * factList.length);
+        randomFactDiv.innerHTML = `✨ ${factList[randomIndex]}`;
+    }
+    newFactBtn.addEventListener('click', mostrarFatoAleatorio);
+    // fato inicial padrão, mas já temos um texto legal, vamos manter mas também mostrar aleatório inicial:
+    window.addEventListener('load', () => {
+        // iniciar com um fato aleatório bonito
+        mostrarFatoAleatorio();
+    });
+
+    // 4. RANKING INTERATIVO DE PRODUTOS (contador por clique)
+    // Dicionário de contagens
+    let counts = {
+        soja: 0,
+        cafe: 0,
+        carne: 0,
+        milho: 0,
+        laranja: 0
+    };
+    
+    const sojaSpan = document.getElementById('sojaCount');
+    const cafeSpan = document.getElementById('cafeCount');
+    const carneSpan = document.getElementById('carneCount');
+    const milhoSpan = document.getElementById('milhoCount');
+    const laranjaSpan = document.getElementById('laranjaCount');
+    const rankingMsg = document.getElementById('rankingMsg');
+    
+    function updateCounters() {
+        sojaSpan.innerText = counts.soja;
+        cafeSpan.innerText = counts.cafe;
+        carneSpan.innerText = counts.carne;
+        milhoSpan.innerText = counts.milho;
+        laranjaSpan.innerText = counts.laranja;
+        // definir ranking maior
+        let entries = Object.entries(counts);
+        let maxEntry = entries.reduce((max, entry) => entry[1] > max[1] ? entry : max, ["nenhum", -1]);
+        if(maxEntry[1] > 0) {
+            let nomeProduto = "";
+            if(maxEntry[0] === "soja") nomeProduto = "🌱 Soja";
+            else if(maxEntry[0] === "cafe") nomeProduto = "☕ Café";
+            else if(maxEntry[0] === "carne") nomeProduto = "🥩 Carne Bovina";
+            else if(maxEntry[0] === "milho") nomeProduto = "🌽 Milho";
+            else if(maxEntry[0] === "laranja") nomeProduto = "🍊 Laranja";
+            rankingMsg.innerHTML = `🏅 Produto mais curtido no momento: ${nomeProduto} com ${maxEntry[1]} interações! 🌟`;
+        } else {
+            rankingMsg.innerHTML = `Clique nos produtos para demonstrar apoio ao agro brasileiro!`;
+        }
+    }
+    
+    const botoesProd = document.querySelectorAll('.prod-btn');
+    botoesProd.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const produto = btn.getAttribute('data-prod');
+            if(produto && counts.hasOwnProperty(produto)) {
+                counts[produto] += 1;
+                updateCounters();
+                // animação pequena
+                btn.style.transform = "scale(0.95)";
+                setTimeout(() => btn.style.transform = "", 150);
+                // mensagem de apoio
+                let nomeExibido = "";
+                if(produto === "soja") nomeExibido = "Soja 🌱";
+                else if(produto === "cafe") nomeExibido = "Café ☕";
+                else if(produto === "carne") nomeExibido = "Carne Bovina 🥩";
+                else if(produto === "milho") nomeExibido = "Milho 🌽";
+                else if(produto === "laranja") nomeExibido = "Laranja 🍊";
+                rankingMsg.innerHTML = `Você apoiou ${nomeExibido}! +1 interação. ${rankingMsg.innerHTML.split('🏅')[0]}`;
+                setTimeout(() => updateCounters(), 50);
+            }
+        });
+    });
+    updateCounters();
+
+    // 5. QUIZ DE CURIOSIDADES AGRO - múltiplas perguntas
+    const perguntas = [
+        {
+            pergunta: "Qual estado brasileiro é o maior produtor de soja?",
+            opcoes: ["Rio Grande do Sul", "Mato Grosso", "Paraná", "Goiás"],
+            respostaCorreta: 1
+        },
+        {
+            pergunta: "Qual desses produtos o Brasil NÃO é o maior exportador mundial?",
+            opcoes: ["Suco de laranja", "Café", "Carne de frango", "Trigo"],
+            respostaCorreta: 3
+        },
+        {
+            pergunta: "Qual o nome da técnica que integra lavoura, pecuária e floresta?",
+            opcoes: ["Rotação de culturas", "ILPF", "Plantio direto", "Terra preta"],
+            respostaCorreta: 1
+        },
+        {
+            pergunta: "Qual o principal destino da carne bovina brasileira?",
+            opcoes: ["Estados Unidos", "China", "União Europeia", "Rússia"],
+            respostaCorreta: 1
+        },
+        {
+            pergunta: "Em que região brasileira se concentra a maior produção de café arábica?",
+            opcoes: ["Sul de Minas", "Cerrado Baiano", "Rondônia", "Pará"],
+            respostaCorreta: 0
+        }
+    ];
+    
+    let currentQuestionIndex = 0;
+    const quizQuestionDiv = document.getElementById('quizQuestion');
+    const quizOptionsDiv = document.getElementById('quizOptions');
+    const quizFeedbackDiv = document.getElementById('quizFeedback');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+    
+    function loadQuestion() {
+        const q = perguntas[currentQuestionIndex];
+        quizQuestionDiv.innerText = q.pergunta;
+        // recriar botões
+        quizOptionsDiv.innerHTML = "";
+        q.opcoes.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.setAttribute('data-opt-index', idx);
+            btn.addEventListener('click', () => handleAnswer(idx, btn));
+            quizOptionsDiv.appendChild(btn);
+        });
+        quizFeedbackDiv.innerHTML = "Escolha uma resposta e aprenda!";
+        // reset style
+        quizFeedbackDiv.style.background = "#ece3ce";
+        if(document.body.classList.contains('dark')) quizFeedbackDiv.style.background = "#435e3b";
+    }
+    
+    function handleAnswer(selectedIdx, btnElement) {
+        const currentQ = perguntas[currentQuestionIndex];
+        const isCorrect = (selectedIdx === currentQ.respostaCorreta);
+        const opcoesBotoes = document.querySelectorAll('#quizOptions button');
+        opcoesBotoes.forEach(btn => btn.style.background = "");
+        btnElement.style.background = isCorrect ? "#b8e0a8" : "#f5c2b0";
+        
+        if(isCorrect) {
+            quizFeedbackDiv.innerHTML = `✅ Correto! ${currentQ.opcoes[currentQ.respostaCorreta]} é uma resposta certeira. Você conhece bem o agro! 🌟`;
+            quizFeedbackDiv.style.background = "#c8e6b5";
+        } else {
+            const respostaCertaTexto = currentQ.opcoes[currentQ.respostaCorreta];
+            quizFeedbackDiv.innerHTML = `❌ Quase isso! A resposta correta é: ${respostaCertaTexto}. Continue aprendendo sobre o agro brasileiro! 🌾`;
+            quizFeedbackDiv.style.background = "#ffded5";
+        }
+        if(document.body.classList.contains('dark')) {
+            if(isCorrect) quizFeedbackDiv.style.background = "#5b8c54";
+            else quizFeedbackDiv.style.background = "#9d634b";
+        }
+        // desabilitar cliques adicionais? (evitar spam) - vamos permitir trocar mas não trocar resposta
+        opcoesBotoes.forEach(btn => {
+            btn.style.pointerEvents = "none";
+        });
+        setTimeout(() => {
+            opcoesBotoes.forEach(btn => btn.style.pointerEvents = "auto");
+        }, 1800);
+    }
+    
+    function nextQuestion() {
+        currentQuestionIndex = (currentQuestionIndex + 1) % perguntas.length;
+        loadQuestion();
+    }
+    
+    nextQuizBtn.addEventListener('click', nextQuestion);
+    loadQuestion();
+    
+    // bônus: mostrar tooltip elegante nos cards (já implementado)
+    // já temos muita interatividade! Além disso, ao clicar no botão de tema tudo se adapta.
+    // Extra: atualizar quiz-feedback quando modo escuro for trocado sem afetar lógica - apenas por precaução
+    const observerTheme = new MutationObserver(() => {
+        const isDark = document.body.classList.contains('dark');
+        if(quizFeedbackDiv) {
+            if(!quizFeedbackDiv.innerHTML.includes("Correto") && !quizFeedbackDiv.innerHTML.includes("errado")) {
+                quizFeedbackDiv.style.background = isDark ? "#435e3b" : "#ece3ce";
+            }
+        }
+    });
+    observerTheme.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    
+    // Mensagem inicial de boas vindas interativa sutil
+    setTimeout(() => {
+        console.log("🌿 Agro brasileiro interativo carregado com sucesso!");
+    }, 100);
+</script>
+</body>
+</html>
